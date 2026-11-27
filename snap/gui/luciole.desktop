@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Luciole
+GenericName=File Manager
+Comment=Browse and manage files
+Exec=luciole %f
+Icon=${SNAP}/meta/gui/luciole.png
+Terminal=false
+Categories=System;FileTools;FileManager;
+MimeType=inode/directory;
+StartupNotify=true
+StartupWMClass=dev.noctalia.luciole

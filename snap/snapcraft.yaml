@@ -1,0 +1,73 @@
+name: luciole
+base: core26
+version: '0.1.0+git.772b1363'
+title: Luciole
+icon: snap/gui/luciole.png
+summary: Browse and organize files in a native Wayland window
+description: |
+  Luciole is a Wayland file manager with tabs, split view, Miller columns,
+  previews and archive browsing.
+
+  This snap supports local files in your home directory and on connected,
+  already mounted removable storage. It requires a Wayland session with
+  EGL/OpenGL ES support.
+license: MIT
+grade: devel
+confinement: strict
+website: https://docs.noctalia.dev/luciole/
+source-code:
+  - https://github.com/noctalia-dev/luciole
+  - https://github.com/sidalit/luciole-snap
+issues:
+  - https://github.com/noctalia-dev/luciole/issues
+  - https://github.com/sidalit/luciole-snap/issues
+contact: https://github.com/sidalit/luciole-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  luciole:
+    command: usr/bin/luciole
+    completer: usr/share/bash-completion/completions/luciole
+    extensions: [gnome]
+    environment:
+      LUCIOLE_ASSETS_DIR: $SNAP/usr/share/luciole/assets
+    plugs:
+      - home
+      - removable-media
+
+parts:
+  luciole:
+    plugin: dump
+    source:
+      - to amd64: https://pkg.noctalia.dev/deb/resolute/luciole_0.1.0~475-g772b1363-1ubuntu1_amd64.deb
+      - to arm64: https://pkg.noctalia.dev/deb/resolute/luciole_0.1.0~475-g772b1363-1ubuntu1_arm64.deb
+    source-type: deb
+    source-checksum:
+      - to amd64: sha256/c7106f14b486eff3857c8c6da23386ce46ea2bc7053307a9f568ef90d9f3e184
+      - to arm64: sha256/4fd9b6a7f0c5b450d8caf6077afa92967bfce34341f858f544ff5b26a43b3c09
+    stage-slices:
+      - libxml2-16_libs
+    prime:
+      - -usr/share/applications
+      - -usr/share/dbus-1
+      - -usr/share/icons
+      - -usr/share/xdg-desktop-portal
+
+  toml:
+    plugin: nil
+    stage-packages:
+      - libtomlplusplus3t64
+
+  tabler-font:
+    plugin: dump
+    source: https://pkg.noctalia.dev/deb/resolute/fonts-noctalia-tabler_5.6.0-1ubuntu1_all.deb
+    source-type: deb
+    source-checksum: sha256/629135ef22c1d47a53fbb7fe9bf2a1e2e2804137dc9de4af8fd6a3265e1553c9
+    organize:
+      usr/share/fonts/truetype/noctalia-tabler/noctalia-tabler.ttf: usr/share/luciole/assets/fonts/noctalia-tabler.ttf
+    prime:
+      - usr/share/luciole/assets/fonts/noctalia-tabler.ttf
+      - usr/share/doc/fonts-noctalia-tabler/copyright
