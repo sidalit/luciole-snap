@@ -25,7 +25,7 @@ Unofficial snap packaging for [Luciole](https://github.com/noctalia-dev/luciole)
 <a href="https://snapcraft.io/luciole"><img alt="Get it from the Snap Store" src="https://snapcraft.io/en/dark/install.svg" width="180"></a>
 
 ```bash
-sudo snap install luciole --beta
+sudo snap install luciole
 ```
 
 ## Configure

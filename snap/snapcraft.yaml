@@ -1,6 +1,6 @@
 name: luciole
 base: core26
-version: '0.1.0+git.772b1363'
+version: '1.0.0'
 title: Luciole
 icon: snap/gui/luciole.png
 summary: Browse and organize files in a native Wayland window
@@ -12,7 +12,7 @@ description: |
   already mounted removable storage. It requires a Wayland session with
   EGL/OpenGL ES support.
 license: MIT
-grade: devel
+grade: stable
 confinement: strict
 website: https://docs.noctalia.dev/luciole/
 source-code:
@@ -42,12 +42,12 @@ parts:
   luciole:
     plugin: dump
     source:
-      - to amd64: https://pkg.noctalia.dev/deb/resolute/luciole_0.1.0~475-g772b1363-1ubuntu1_amd64.deb
-      - to arm64: https://pkg.noctalia.dev/deb/resolute/luciole_0.1.0~475-g772b1363-1ubuntu1_arm64.deb
+      - to amd64: https://pkg.noctalia.dev/deb/resolute/luciole_1.0.0-1ubuntu1_amd64.deb
+      - to arm64: https://pkg.noctalia.dev/deb/resolute/luciole_1.0.0-1ubuntu1_arm64.deb
     source-type: deb
     source-checksum:
-      - to amd64: sha256/c7106f14b486eff3857c8c6da23386ce46ea2bc7053307a9f568ef90d9f3e184
-      - to arm64: sha256/4fd9b6a7f0c5b450d8caf6077afa92967bfce34341f858f544ff5b26a43b3c09
+      - to amd64: sha256/c0d56182d78274bb27f86966df4bbbf16780b63934d79995f2229347eb93fd66
+      - to arm64: sha256/907ec55ae91bb955935ca92e58d8165891a13801e1bc22c937500949742d552a
     stage-slices:
       - libxml2-16_libs
     prime:
