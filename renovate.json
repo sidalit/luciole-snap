@@ -2,10 +2,34 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "assignees": ["sidalit"],
   "extends": ["github>sidalit/snap-automation#v1.3.0"],
+  "customDatasources": {
+    "noctalia-deb": {
+      "defaultRegistryUrlTemplate": "https://pkg.noctalia.dev/deb/resolute/",
+      "format": "html"
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update the Tabler icon font package from the Noctalia repository",
+      "managerFilePatterns": ["snap/snapcraft.yaml"],
+      "matchStrings": ["fonts-noctalia-tabler_(?<currentValue>[0-9.]+)-1ubuntu1_all\\.deb"],
+      "depNameTemplate": "fonts-noctalia-tabler",
+      "datasourceTemplate": "custom.noctalia-deb",
+      "versioningTemplate": "semver"
+    }
+  ],
   "packageRules": [
     {
       "matchDepNames": ["upstream"],
-      "enabled": false
+      "overrideDatasource": "custom.noctalia-deb",
+      "overridePackageName": "luciole",
+      "extractVersion": "^luciole_(?<version>[0-9.]+)-1ubuntu1_amd64\\.deb$"
+    },
+    {
+      "matchDepNames": ["fonts-noctalia-tabler"],
+      "extractVersion": "^fonts-noctalia-tabler_(?<version>[0-9.]+)-1ubuntu1_all\\.deb$",
+      "automerge": true
     }
   ]
 }

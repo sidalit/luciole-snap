@@ -42,12 +42,9 @@ parts:
   luciole:
     plugin: dump
     source:
-      - to amd64: https://pkg.noctalia.dev/deb/resolute/luciole_1.1.0-1ubuntu1_amd64.deb
-      - to arm64: https://pkg.noctalia.dev/deb/resolute/luciole_1.1.0-1ubuntu1_arm64.deb
+      - to amd64: https://pkg.noctalia.dev/deb/resolute/luciole_$SNAPCRAFT_PROJECT_VERSION-1ubuntu1_amd64.deb
+      - to arm64: https://pkg.noctalia.dev/deb/resolute/luciole_$SNAPCRAFT_PROJECT_VERSION-1ubuntu1_arm64.deb
     source-type: deb
-    source-checksum:
-      - to amd64: sha256/3653c17cd1ebcb00277e932282012bee3bca587a94ba7da74d9ef2eb14c8ad28
-      - to arm64: sha256/7689b33567db74022ab86d782c68468f84c664da7f02659bf9f3ee0cfb28f91f
     stage-slices:
       - libxml2-16_libs
     prime:
@@ -65,7 +62,6 @@ parts:
     plugin: dump
     source: https://pkg.noctalia.dev/deb/resolute/fonts-noctalia-tabler_5.7.0-1ubuntu1_all.deb
     source-type: deb
-    source-checksum: sha256/c8bce8a8cef62c5b473027e6363dd414c1c556fc0a0d87e133c21f5eb18d2633
     organize:
       usr/share/fonts/truetype/noctalia-tabler/noctalia-tabler.ttf: usr/share/luciole/assets/fonts/noctalia-tabler.ttf
     prime:
