@@ -1,6 +1,6 @@
 name: luciole
 base: core26
-version: '1.0.0'
+version: '1.1.0'
 title: Luciole
 icon: snap/gui/luciole.png
 summary: Browse and organize files in a native Wayland window
@@ -42,12 +42,12 @@ parts:
   luciole:
     plugin: dump
     source:
-      - to amd64: https://pkg.noctalia.dev/deb/resolute/luciole_1.0.0-1ubuntu1_amd64.deb
-      - to arm64: https://pkg.noctalia.dev/deb/resolute/luciole_1.0.0-1ubuntu1_arm64.deb
+      - to amd64: https://pkg.noctalia.dev/deb/resolute/luciole_1.1.0-1ubuntu1_amd64.deb
+      - to arm64: https://pkg.noctalia.dev/deb/resolute/luciole_1.1.0-1ubuntu1_arm64.deb
     source-type: deb
     source-checksum:
-      - to amd64: sha256/c0d56182d78274bb27f86966df4bbbf16780b63934d79995f2229347eb93fd66
-      - to arm64: sha256/907ec55ae91bb955935ca92e58d8165891a13801e1bc22c937500949742d552a
+      - to amd64: sha256/3653c17cd1ebcb00277e932282012bee3bca587a94ba7da74d9ef2eb14c8ad28
+      - to arm64: sha256/7689b33567db74022ab86d782c68468f84c664da7f02659bf9f3ee0cfb28f91f
     stage-slices:
       - libxml2-16_libs
     prime:
@@ -63,9 +63,9 @@ parts:
 
   tabler-font:
     plugin: dump
-    source: https://pkg.noctalia.dev/deb/resolute/fonts-noctalia-tabler_5.6.0-1ubuntu1_all.deb
+    source: https://pkg.noctalia.dev/deb/resolute/fonts-noctalia-tabler_5.7.0-1ubuntu1_all.deb
     source-type: deb
-    source-checksum: sha256/629135ef22c1d47a53fbb7fe9bf2a1e2e2804137dc9de4af8fd6a3265e1553c9
+    source-checksum: sha256/c8bce8a8cef62c5b473027e6363dd414c1c556fc0a0d87e133c21f5eb18d2633
     organize:
       usr/share/fonts/truetype/noctalia-tabler/noctalia-tabler.ttf: usr/share/luciole/assets/fonts/noctalia-tabler.ttf
     prime:
