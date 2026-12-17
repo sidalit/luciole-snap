@@ -1,6 +1,6 @@
 name: luciole
 base: core26
-version: '1.1.0'
+version: '1.2.0-1ubuntu1'
 title: Luciole
 icon: snap/gui/luciole.png
 summary: Browse and organize files in a native Wayland window
@@ -42,8 +42,8 @@ parts:
   luciole:
     plugin: dump
     source:
-      - to amd64: https://pkg.noctalia.dev/deb/resolute/luciole_$SNAPCRAFT_PROJECT_VERSION-1ubuntu1_amd64.deb
-      - to arm64: https://pkg.noctalia.dev/deb/resolute/luciole_$SNAPCRAFT_PROJECT_VERSION-1ubuntu1_arm64.deb
+      - to amd64: https://pkg.noctalia.dev/deb/resolute/luciole_${SNAPCRAFT_PROJECT_VERSION}_amd64.deb
+      - to arm64: https://pkg.noctalia.dev/deb/resolute/luciole_${SNAPCRAFT_PROJECT_VERSION}_arm64.deb
     source-type: deb
     stage-slices:
       - libxml2-16_libs
@@ -60,7 +60,7 @@ parts:
 
   tabler-font:
     plugin: dump
-    source: https://pkg.noctalia.dev/deb/resolute/fonts-noctalia-tabler_5.7.0-1ubuntu1_all.deb
+    source: https://pkg.noctalia.dev/deb/resolute/fonts-noctalia-tabler_5.8.0-2ubuntu1_all.deb
     source-type: deb
     organize:
       usr/share/fonts/truetype/noctalia-tabler/noctalia-tabler.ttf: usr/share/luciole/assets/fonts/noctalia-tabler.ttf

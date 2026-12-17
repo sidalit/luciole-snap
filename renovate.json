@@ -13,10 +13,10 @@
       "customType": "regex",
       "description": "Update the Tabler icon font package from the Noctalia repository",
       "managerFilePatterns": ["snap/snapcraft.yaml"],
-      "matchStrings": ["fonts-noctalia-tabler_(?<currentValue>[0-9.]+)-1ubuntu1_all\\.deb"],
+      "matchStrings": ["fonts-noctalia-tabler_(?<currentValue>[0-9.]+-[0-9]+ubuntu[0-9]+)_all\\.deb"],
       "depNameTemplate": "fonts-noctalia-tabler",
       "datasourceTemplate": "custom.noctalia-deb",
-      "versioningTemplate": "semver"
+      "versioningTemplate": "deb"
     }
   ],
   "packageRules": [
@@ -24,11 +24,12 @@
       "matchDepNames": ["upstream"],
       "overrideDatasource": "custom.noctalia-deb",
       "overridePackageName": "luciole",
-      "extractVersion": "^luciole_(?<version>[0-9.]+)-1ubuntu1_amd64\\.deb$"
+      "extractVersion": "^luciole_(?<version>[0-9.]+-[0-9]+ubuntu[0-9]+)_amd64\\.deb$",
+      "versioning": "deb"
     },
     {
       "matchDepNames": ["fonts-noctalia-tabler"],
-      "extractVersion": "^fonts-noctalia-tabler_(?<version>[0-9.]+)-1ubuntu1_all\\.deb$",
+      "extractVersion": "^fonts-noctalia-tabler_(?<version>[0-9.]+-[0-9]+ubuntu[0-9]+)_all\\.deb$",
       "automerge": true
     }
   ]
