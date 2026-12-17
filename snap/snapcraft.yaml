@@ -33,10 +33,14 @@ apps:
     completer: usr/share/bash-completion/completions/luciole
     extensions: [gnome]
     environment:
-      LUCIOLE_ASSETS_DIR: $SNAP/usr/share/luciole/assets
+      LUCIOLE_APP_ASSETS_DIR: $SNAP/usr/share/luciole/assets
     plugs:
       - home
       - removable-media
+
+layout:
+  /usr/share/fonts/truetype/noctalia-tabler/noctalia-tabler.ttf:
+    bind-file: $SNAP/usr/share/fonts/truetype/noctalia-tabler/noctalia-tabler.ttf
 
 parts:
   luciole:
@@ -62,8 +66,6 @@ parts:
     plugin: dump
     source: https://pkg.noctalia.dev/deb/resolute/fonts-noctalia-tabler_5.8.0-2ubuntu1_all.deb
     source-type: deb
-    organize:
-      usr/share/fonts/truetype/noctalia-tabler/noctalia-tabler.ttf: usr/share/luciole/assets/fonts/noctalia-tabler.ttf
     prime:
-      - usr/share/luciole/assets/fonts/noctalia-tabler.ttf
+      - usr/share/fonts/truetype/noctalia-tabler/noctalia-tabler.ttf
       - usr/share/doc/fonts-noctalia-tabler/copyright
