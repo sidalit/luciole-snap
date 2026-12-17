@@ -60,8 +60,8 @@ snapcraft pack
 
 ## Support
 
-- [Snap packaging issues](https://github.com/sidalit/luciole-snap/issues)
-- [Upstream issues](https://github.com/noctalia-dev/luciole/issues)
+- **Installation or snap issues:** [open a packaging issue](https://github.com/sidalit/luciole-snap/issues).
+- **Application bugs:** [report them upstream](https://github.com/noctalia-dev/luciole/issues).
 
 ## License
 
