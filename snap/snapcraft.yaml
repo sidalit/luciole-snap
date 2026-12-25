@@ -8,9 +8,20 @@ description: |
   Luciole is a Wayland file manager with tabs, split view, Miller columns,
   previews and archive browsing.
 
-  This snap supports local files in your home directory and on connected,
-  already mounted removable storage. It requires a Wayland session with
-  EGL/OpenGL ES support.
+  **Requirements**
+
+  Luciole needs a Wayland session with EGL/OpenGL ES support.
+
+  **Getting started**
+
+  Open Luciole from your application menu, or open a folder from a terminal:
+
+     luciole ~/Documents
+
+  **Access**
+
+  Luciole can manage the visible files in your home directory. System folders,
+  the desktop trash and network locations are unavailable.
 license: MIT
 grade: stable
 confinement: strict
